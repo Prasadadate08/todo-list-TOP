@@ -1,20 +1,17 @@
 // webpack.common.js
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
-  entry: "./src/index.js",
+  entry: "./src/index.html",
   output: {
-    filename: "main.js",
+    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
   plugins: [new HtmlWebpackPlugin({ template: "./src/index.html" })],
   module: {
     rules: [
-      { test: /\.html$/i, use: ["html-loader"] },
       { test: /\.(png|svg|jpg|jpeg|gif)$/i, type: "asset/resource" },
-      { test: /\.css$/i, use: ["style-loader", "css-loader"] },
     ],
   },
 };
