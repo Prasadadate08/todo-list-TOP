@@ -8,4 +8,32 @@
 
 body {
     font-family: "Inter", sans-serif;
+    background-color: yellowgreen;
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 20px;
+}
+
+.add-icon > button {
+    padding: 10px;
+    width: 60px;
+    font-size: 1.5rem;
+    font-family: inherit; 
+    /* background: none; */
+    border: none;
+    border-radius: 50%;
+}
+
+button:hover{
+    /* color: var(--accent); */
+    cursor: pointer;
+}
+
+.add-icon{
+    width: 120px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
 }
