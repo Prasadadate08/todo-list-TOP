@@ -1,0 +1,51 @@
+const taskFormDOM = () => {
+
+    const formElement = [
+        {name:"Title", type:"text"},
+        {name:"Description", type:"text"},
+        {name:"DueDate", type:"date"},
+        {name:"Priority", type:"Text"}
+    ]
+
+    const container = document.querySelector('.container')
+    const form = document.createElement('form')
+    const formDiv = document.createElement('div')
+    const btnClose = document.createElement('button')
+    const btnAdd = document.createElement('button')
+
+    container.appendChild(formDiv)
+    formDiv.classList.add('task-form-container')
+
+    formDiv.appendChild(form)
+    form.setAttribute('action'," ")
+
+    btnAdd.classList.add('add-task')
+    btnAdd.textContent="Add Task"
+
+    btnClose.classList.add('form-close')
+    btnClose.textContent="Close"
+
+    for (let {name, type} of formElement) {
+        const formRowDiv = document.createElement('div')
+        const label = document.createElement('label')
+        const inputValue = document.createElement('input')
+        
+        formRowDiv.classList.add('form-row')
+        label.setAttribute('for',name.toLowerCase())
+        label.textContent =name
+
+        inputValue.setAttribute('type',type)
+        inputValue.setAttribute('name',name.toLowerCase())
+        inputValue.setAttribute('id',name.toLowerCase())
+
+        form.appendChild(formRowDiv)
+        formRowDiv.appendChild(label)
+        formRowDiv.appendChild(inputValue)
+    }
+
+    form.appendChild(btnAdd)
+    form.appendChild(btnClose)
+}
+
+
+export{taskFormDOM}
