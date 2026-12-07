@@ -13,6 +13,8 @@ const taskFormDOM = () => {
     const btnClose = document.createElement('button')
     const btnAdd = document.createElement('button')
 
+    container.textContent=''
+
     container.appendChild(formDiv)
     formDiv.classList.add('task-form-container')
 

@@ -37,6 +37,7 @@ container.addEventListener('click', (event) => {
     formContainer.remove()
 
     console.log(taskOne)
+    taskUIModule.addTask()
 })
 
 container.addEventListener('click', (event) => {
@@ -46,4 +47,5 @@ container.addEventListener('click', (event) => {
     const formContainer = document.querySelector('.task-form-container')
     // formContainer.textContent =''
     formContainer.remove()
+    taskUIModule.addTask()
 })
