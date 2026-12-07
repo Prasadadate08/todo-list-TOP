@@ -17,15 +17,11 @@ console.log(images)
 
 
 const addTask = () => {
-    const sidebar = document.querySelector('.sidebar')
+
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
     const addTaskBtn = document.createElement('button')
     const addIconSpan = document.createElement('p')
-
-    const inboxHead = document.createElement('h1')
-    inboxHead.textContent='ToDo'
-    sidebar.appendChild(inboxHead)
 
     addIcon.classList.add('add-icon')
     container.appendChild(addIcon)
