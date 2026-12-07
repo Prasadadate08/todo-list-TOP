@@ -16,6 +16,7 @@ const drawSidebar = () => {
         section.classList.add('side-section')
 
         paraHead.textContent=item.name
+        paraHead.classList.add((item.name).replace(' ','-').toLowerCase())
 
         section.appendChild(paraHead)
     }

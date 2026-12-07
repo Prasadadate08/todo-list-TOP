@@ -2,12 +2,14 @@ import "./style.css"
 import * as taskModule from "./task.js"
 import * as taskUIModule from "./taskUI.js"
 import * as taskForm from "./taskForm.js"
+import * as sidebarUIModule from "./sidebarUI.js" 
 
 console.log('Hello, This is start of Todo list')
 
 console.log(taskModule.firstTask)
 
 taskUIModule.addTask()
+sidebarUIModule.drawSidebar()
 
 const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
