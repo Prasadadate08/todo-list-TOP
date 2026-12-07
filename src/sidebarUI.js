@@ -10,7 +10,7 @@ const drawSidebar = () => {
     
     for(let item of sideElement) {
         const section = document.createElement('div')   
-        const paraHead = document.createElement('p')
+        const paraHead = document.createElement('button')
         
         sidebar.appendChild(section)
         section.classList.add('side-section')

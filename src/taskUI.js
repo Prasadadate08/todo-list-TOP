@@ -21,16 +21,13 @@ const addTask = () => {
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
     const addTaskBtn = document.createElement('button')
-    const addIconSpan = document.createElement('p')
 
     addIcon.classList.add('add-icon')
     container.appendChild(addIcon)
     
-    addIconSpan.textContent='Add Task'
-    addTaskBtn.textContent='+'
+    addTaskBtn.textContent='+ Add Task'
     addTaskBtn.classList.add('plus-icon')
 
-    addIcon.appendChild(addIconSpan)
     addIcon.appendChild(addTaskBtn)
 
 }

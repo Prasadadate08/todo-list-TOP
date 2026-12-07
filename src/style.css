@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap');
 
+:root{
+    --color: antiquewhite;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -8,7 +12,7 @@
 
 body {
     font-family: "Inter", sans-serif;
-    background-color: yellowgreen;
+    background-color: whitesmoke;
     display: grid;
     grid-template-columns: 30% 70%;
     gap: 20px;
@@ -17,29 +21,30 @@ body {
 .sidebar{
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
 }
 
-.add-icon > button {
-    padding: 10px;
-    width: 60px;
-    font-size: 1.5rem;
+button {
+    text-align: start;
+    padding: 10px 20px;
+    min-width: 120px;
+    font-size: 1.2rem;
     font-family: inherit; 
-    /* background: none; */
+    background: none;
+    color: inherit;
     border: none;
-    border-radius: 50%;
+    transition: all 0.2s;
+    border-radius: 14px;
 }
 
 button:hover{
     /* color: var(--accent); */
     cursor: pointer;
+    background-color: var(--color);
+    opacity: 0.7;
 }
 
-.add-icon{
-    width: 120px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
+
+.add-icon > button{
+    background-color: var(--color);
 }
