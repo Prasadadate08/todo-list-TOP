@@ -12,16 +12,16 @@ class Task {
         this.priority=priority;
     }
 
-    addTaskToList = () => {
-        taskList.push(this)
+}
+
+const addTaskToList = (task) => {
+        taskList.push(task)
     }
 
-    accessTaskList = () => {return taskList}
-
-}
+const accessTaskList = () => {return taskList}
 
 const firstTask = new Task('Testing first task', 'test desc','2026-12-04','p2')
 
-firstTask.addTaskToList()
+addTaskToList(firstTask)
 
-export{firstTask, Task}
+export{firstTask, Task, addTaskToList, accessTaskList}

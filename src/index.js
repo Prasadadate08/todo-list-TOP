@@ -1,8 +1,9 @@
 import "./style.css"
 import * as taskModule from "./task.js"
 import * as taskUIModule from "./taskUI.js"
-import * as taskForm from "./taskForm.js"
-import * as sidebarUIModule from "./sidebarUI.js" 
+import * as taskFormModule from "./taskForm.js"
+import * as sidebarUIModule from "./sidebarUI.js"
+import * as allTaskUIModule from "./allTaskUI.js"
 
 console.log('Hello, This is start of Todo list')
 
@@ -10,12 +11,14 @@ console.log(taskModule.firstTask)
 
 taskUIModule.addTask()
 sidebarUIModule.drawSidebar()
+allTaskUIModule.drawAllTasks()
+
 
 const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
 
 container.addEventListener('click', (event) => {
-    if(event.target.classList.contains('plus-icon')) {taskForm.taskFormDOM()}
+    if(event.target.classList.contains('plus-icon')) {taskFormModule.taskFormDOM()}
     if(event.target.classList.contains('form-close')) {
             const formContainer = document.querySelector('.task-form-container')
             formContainer.remove()
@@ -39,9 +42,10 @@ container.addEventListener('submit', (event) => {
     const formContainer = document.querySelector('.task-form-container')
     formContainer.remove()
 
-    console.log(taskMaker)
-    taskMaker.addTaskToList()
-    console.log(taskMaker.accessTaskList())
     taskUIModule.addTask()
-    console.log(taskMaker.accessTaskList() === taskModule.firstTask.accessTaskList())
+    
+    console.log(taskMaker)
+    taskModule.addTaskToList(taskMaker)
+    console.log(taskModule.accessTaskList())
+
 })
