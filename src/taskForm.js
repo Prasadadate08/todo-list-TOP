@@ -10,6 +10,7 @@ const taskFormDOM = () => {
     const container = document.querySelector('.container')
     const form = document.createElement('form')
     const formDiv = document.createElement('div')
+    const btnDiv = document.createElement('div')
     const btnClose = document.createElement('button')
     const btnAdd = document.createElement('button')
 
@@ -20,12 +21,7 @@ const taskFormDOM = () => {
 
     formDiv.appendChild(form)
     form.setAttribute('action'," ")
-
-    btnAdd.classList.add('add-task')
-    btnAdd.textContent="Add Task"
-
-    btnClose.classList.add('form-close')
-    btnClose.textContent="Close"
+    form.classList.add('task-form')
 
     for (let {name, type} of formElement) {
         const formRowDiv = document.createElement('div')
@@ -45,8 +41,18 @@ const taskFormDOM = () => {
         formRowDiv.appendChild(inputValue)
     }
 
-    form.appendChild(btnAdd)
-    form.appendChild(btnClose)
+    form.appendChild(btnDiv)
+    btnDiv.classList.add('form-btn')
+
+    btnAdd.classList.add('add-task')
+    btnAdd.textContent="Add Task"
+
+    btnClose.classList.add('form-close')
+    btnClose.textContent="Close"
+    btnClose.setAttribute('type','button')
+
+    btnDiv.appendChild(btnAdd)
+    btnDiv.appendChild(btnClose)
 }
 
 

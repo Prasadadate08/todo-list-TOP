@@ -17,7 +17,6 @@ console.log(images)
 
 
 const addTask = () => {
-
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
     const addTaskBtn = document.createElement('button')
@@ -25,7 +24,7 @@ const addTask = () => {
     addIcon.classList.add('add-icon')
     container.appendChild(addIcon)
     
-    addTaskBtn.textContent='+ Add Task'
+    addTaskBtn.textContent='+ New Task'
     addTaskBtn.classList.add('plus-icon')
 
     addIcon.appendChild(addTaskBtn)
