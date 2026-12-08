@@ -11,7 +11,7 @@ console.log(taskModule.firstTask)
 
 taskUIModule.addTask()
 sidebarUIModule.drawSidebar()
-allTaskUIModule.drawAllTasks()
+// allTaskUIModule.drawAllTasks()
 
 
 const sidebar = document.querySelector('.sidebar')
@@ -47,5 +47,7 @@ container.addEventListener('submit', (event) => {
     console.log(taskMaker)
     taskModule.addTaskToList(taskMaker)
     console.log(taskModule.accessTaskList())
+
+    allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
 
 })
