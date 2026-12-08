@@ -15,37 +15,33 @@ const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
 
 container.addEventListener('click', (event) => {
-    if(!event.target.classList.contains('plus-icon')) {return}
-    console.log('Plus icon clicked')
-    taskForm.taskFormDOM()
+    if(event.target.classList.contains('plus-icon')) {taskForm.taskFormDOM()}
+    if(event.target.classList.contains('form-close')) {
+            const formContainer = document.querySelector('.task-form-container')
+            formContainer.remove()
+            taskUIModule.addTask()
+    }
+
+    
 })
 
-container.addEventListener('click', (event) => {
-    if(!event.target.classList.contains('add-task')) {return}
+container.addEventListener('submit', (event) => {
 
-    let form = document.querySelector('form')
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-    console.log(data)
-
-    const taskOne = new taskModule.createTask(data.title, data.description, data.duedate, data.priority)
-
-    console.log(taskOne)
-
-    const formContainer = document.querySelector('.task-form-container')
-    // formContainer.textContent =''
-    formContainer.remove()
-
-    console.log(taskOne)
-    taskUIModule.addTask()
-})
-
-container.addEventListener('click', (event) => {
+    if(!event.target.matches('.task-form')) {return}
     event.preventDefault()
-    if(!event.target.classList.contains('form-close')) {return}
-    console.log('form close clicked!')
+
+    const data = Object.fromEntries(new FormData(event.target));
+
+    const taskMaker = new taskModule.Task(data.title, data.description, data.duedate, data.priority)
+
+    console.log(taskMaker)
+
     const formContainer = document.querySelector('.task-form-container')
-    // formContainer.textContent =''
     formContainer.remove()
+
+    console.log(taskMaker)
+    taskMaker.addTaskToList()
+    console.log(taskMaker.accessTaskList())
     taskUIModule.addTask()
+    console.log(taskMaker.accessTaskList() === taskModule.firstTask.accessTaskList())
 })
