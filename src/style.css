@@ -48,3 +48,7 @@ button:hover{
 .add-icon > button{
     background-color: var(--color);
 }
+
+.task-item {
+    border: 2px solid gold;
+}

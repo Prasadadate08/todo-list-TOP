@@ -15,11 +15,11 @@ const drawAllTasks = (valueArr) => {
 
         taskTitle.textContent=item.title
         taskDesc.textContent=item.desc
-        taskDue.textContent=item.duedate
+        taskDue.textContent=item.dueDate
         taskPriority.textContent=item.priority
 
         container.appendChild(taskDiv)
-        taskDiv.classList.add(item.title.replaceAll(' ','-'))
+        taskDiv.classList.add('task-item', item.title.replaceAll(' ','-'))
 
         taskDiv.appendChild(taskTitle)
         taskDiv.appendChild(taskDesc)
