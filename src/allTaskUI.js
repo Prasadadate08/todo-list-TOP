@@ -5,13 +5,15 @@ export default console.log('This is alltaskui page')
 
 const drawAllTasks = (valueArr) => {
     const container = document.querySelector('.container')
-    
+
+    container.textContent =''
     for(let item of valueArr){
         const taskDiv = document.createElement('div')
         const taskTitle = document.createElement('span')
         const taskDesc = document.createElement('p')
         const taskDue = document.createElement('span')
         const taskPriority = document.createElement('span')
+        const btnRemoveTask = document.createElement('button')
 
         taskTitle.textContent=item.title
         taskDesc.textContent=item.desc
@@ -19,12 +21,18 @@ const drawAllTasks = (valueArr) => {
         taskPriority.textContent=item.priority
 
         container.appendChild(taskDiv)
-        taskDiv.classList.add('task-item', item.title.replaceAll(' ','-'))
+        taskDiv.classList.add('task-item')
+        taskDiv.setAttribute("data-task-id",item.id)
+
+        btnRemoveTask.textContent='Delete'
+        btnRemoveTask.classList.add('delete-task')
+        btnRemoveTask.setAttribute("data-task-id",item.id)
 
         taskDiv.appendChild(taskTitle)
         taskDiv.appendChild(taskDesc)
         taskDiv.appendChild(taskDue)
         taskDiv.appendChild(taskPriority)
+        taskDiv.appendChild(btnRemoveTask)
     }
 
 }

@@ -25,6 +25,21 @@ container.addEventListener('click', (event) => {
             taskUIModule.addTask()
     }
 
+    if(event.target.matches('.delete-task')){
+        const id = event.target.dataset.taskId
+        const index = taskModule.accessTaskList().findIndex( (taskId) => taskId.id === id);
+
+        console.log(index, id)
+
+        taskModule.accessTaskList().splice(index,1)
+
+        console.log(taskModule.accessTaskList())
+
+        allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
+        taskUIModule.addTask()
+
+
+    }
     
 })
 
@@ -41,8 +56,6 @@ container.addEventListener('submit', (event) => {
 
     const formContainer = document.querySelector('.task-form-container')
     formContainer.remove()
-
-    taskUIModule.addTask()
     
     console.log(taskMaker)
     taskModule.addTaskToList(taskMaker)
@@ -50,4 +63,6 @@ container.addEventListener('submit', (event) => {
 
     allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
 
+    taskUIModule.addTask()
 })
+
