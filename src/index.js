@@ -27,11 +27,7 @@ container.addEventListener('click', (event) => {
 
     if(event.target.matches('.delete-task')){
         const id = event.target.dataset.taskId
-        const index = taskModule.accessTaskList().findIndex( (taskId) => taskId.id === id);
-
-        console.log(index, id)
-
-        taskModule.accessTaskList().splice(index,1)
+        taskModule.removeTask(id)
 
         console.log(taskModule.accessTaskList())
 

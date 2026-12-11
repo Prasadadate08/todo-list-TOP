@@ -21,8 +21,14 @@ const addTaskToList = (task) => {
 
 const accessTaskList = () => {return taskList}
 
+const removeTask = (id) => {
+    if(id === -1) {return}
+    const index = accessTaskList().findIndex( (task) => task.id === id);
+    accessTaskList().splice(index,1)
+}
+
 const firstTask = new Task('Testing first task', 'test desc','2026-12-04','p2')
 
 addTaskToList(firstTask)
 
-export{firstTask, Task, addTaskToList, accessTaskList}
+export{firstTask, Task, addTaskToList, accessTaskList, removeTask}
