@@ -36,6 +36,8 @@ const taskFormDOM = () => {
         inputValue.setAttribute('name',name.toLowerCase())
         inputValue.setAttribute('id',name.toLowerCase())
 
+        inputValue.required=true
+
         form.appendChild(formRowDiv)
         formRowDiv.appendChild(label)
         formRowDiv.appendChild(inputValue)

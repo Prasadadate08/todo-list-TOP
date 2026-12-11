@@ -19,9 +19,19 @@ body {
 }
 
 .sidebar{
+    padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.container{
+    padding: 10px;
+}
+
+.container .add-icon{
+    display: flex;
+    justify-content: center;
 }
 
 button {
