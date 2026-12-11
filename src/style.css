@@ -49,6 +49,34 @@ button:hover{
     background-color: var(--color);
 }
 
+.task-form-container{
+    padding: 20px;
+    display: flex;
+    /* justify-content: center; */
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row, .form-btn{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="date"] {
+  min-width: 250px;               
+  /* height: 40px; */
+  padding: 8px 12px;
+  font-family: inherit;
+  /* font-size: 16px; */
+  box-sizing: border-box;
+}
+
 .task-item {
     margin: 10px 0;
     padding: 10px;
