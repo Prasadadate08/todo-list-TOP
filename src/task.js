@@ -5,7 +5,7 @@ let taskList = []
 
 class Task {
 
-    constructor(title, desc, dueDate, priority, projectId) {
+    constructor(title, desc, dueDate, priority, projectId='default') {
         this.id = crypto.randomUUID();
         this.title = title;
         this.desc = desc;
@@ -28,8 +28,5 @@ const removeTask = (id) => {
     accessTaskList().splice(index,1)
 }
 
-const firstTask = new Task('Testing first task', 'test desc','2026-12-04','p2','default123')
 
-addTaskToList(firstTask)
-
-export{firstTask, Task, addTaskToList, accessTaskList, removeTask}
+export{Task, addTaskToList, accessTaskList, removeTask}

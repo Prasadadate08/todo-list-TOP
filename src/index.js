@@ -4,13 +4,30 @@ import * as taskUIModule from "./taskUI.js"
 import * as taskFormModule from "./taskForm.js"
 import * as sidebarUIModule from "./sidebarUI.js"
 import * as allTaskUIModule from "./allTaskUI.js"
+import * as projectModule from "./projects.js"
 
 console.log('Hello, This is start of Todo list')
 
-console.log(taskModule.firstTask)
 
 taskUIModule.addTask()
 sidebarUIModule.drawSidebar()
+
+
+const projectOne = new projectModule.Project('Project One')
+
+console.log(projectOne)
+
+projectModule.addProjects(projectOne)
+
+console.log(projectModule.getProjects())
+
+const naruto = new taskModule.Task("Naruto","watch it please",'20-07-2026','High pri',projectOne.id)
+const bleach = new taskModule.Task('Bleach',"Ended in 2026",'Not sure','low')
+
+taskModule.addTaskToList(naruto)
+taskModule.addTaskToList(bleach)
+console.log(taskModule.accessTaskList())
+console.log(projectModule.getProjects())
 
 
 const sidebar = document.querySelector('.sidebar')
