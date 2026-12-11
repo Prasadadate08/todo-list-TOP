@@ -11,14 +11,14 @@ console.log(taskModule.firstTask)
 
 taskUIModule.addTask()
 sidebarUIModule.drawSidebar()
-// allTaskUIModule.drawAllTasks()
 
 
 const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
 
-container.addEventListener('click', (event) => {
+document.addEventListener('click', (event) => {
     if(event.target.classList.contains('plus-icon')) {taskFormModule.taskFormDOM()}
+
     if(event.target.classList.contains('form-close')) {
             const formContainer = document.querySelector('.task-form-container')
             formContainer.remove()
@@ -33,10 +33,13 @@ container.addEventListener('click', (event) => {
 
         allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
         taskUIModule.addTask()
-
-
     }
     
+    if(event.target.classList.contains('all-task')){
+        allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
+        taskUIModule.addTask()
+    }
+
 })
 
 container.addEventListener('submit', (event) => {
