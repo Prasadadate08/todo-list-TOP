@@ -6,6 +6,7 @@ import * as sidebarUIModule from "./sidebarUI.js"
 import * as allTaskUIModule from "./allTaskUI.js"
 import * as projectModule from "./projects.js"
 import * as constants from "./constants.js"
+import * as projectUIModule from "./projectUI.js"
 
 
 console.log('Hello, This is start of Todo list')
@@ -13,7 +14,8 @@ console.log('Hello, This is start of Todo list')
 
 taskUIModule.addTask()
 sidebarUIModule.drawSidebar()
-
+projectUIModule.drawDefaultProject()
+projectUIModule.drawProjects()
 
 const projectOne = new projectModule.Project('Project One')
 
@@ -59,7 +61,7 @@ document.addEventListener('click', (event) => {
         // taskUIModule.addTask()
     }
 
-    if(event.target.matches('.default-project')){
+    if(event.target.matches('.default-projects')){
         const defaultArr = taskModule.getTasksByProject(constants.DEFAULT_PROJECT_ID)
         allTaskUIModule.drawAllTasks(defaultArr)
         taskUIModule.addTask()
