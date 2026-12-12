@@ -7,6 +7,8 @@ const taskFormDOM = () => {
         {name:"Priority", type:"Text"}
     ]
 
+    const priorityValues = ['P1','P2','P3','P4']
+
     const container = document.querySelector('.container')
     const form = document.createElement('form')
     const formDiv = document.createElement('div')
@@ -27,20 +29,44 @@ const taskFormDOM = () => {
         const formRowDiv = document.createElement('div')
         const label = document.createElement('label')
         const inputValue = document.createElement('input')
-        
-        formRowDiv.classList.add('form-row')
-        label.setAttribute('for',name.toLowerCase())
-        label.textContent =name
+        const selection = document.createElement('select')
 
-        inputValue.setAttribute('type',type)
-        inputValue.setAttribute('name',name.toLowerCase())
-        inputValue.setAttribute('id',name.toLowerCase())
+        if(name === 'Priority'){
 
-        inputValue.required=true
+            formRowDiv.classList.add('form-row')
 
-        form.appendChild(formRowDiv)
-        formRowDiv.appendChild(label)
-        formRowDiv.appendChild(inputValue)
+            label.setAttribute('for',name.toLowerCase())
+            label.textContent='Select a priority'
+
+            selection.setAttribute('name',name.toLowerCase())
+            selection.setAttribute('id',name.toLowerCase())
+
+            form.appendChild(formRowDiv)
+            formRowDiv.appendChild(label)
+            formRowDiv.appendChild(selection)
+            
+            for(let option of priorityValues){
+                const options = document.createElement('option')
+                options.setAttribute('value', option.toLowerCase())
+                options.textContent=option
+                selection.appendChild(options)
+            }
+        }
+        else{
+            formRowDiv.classList.add('form-row')
+            label.setAttribute('for',name.toLowerCase())
+            label.textContent =name
+
+            inputValue.setAttribute('type',type)
+            inputValue.setAttribute('name',name.toLowerCase())
+            inputValue.setAttribute('id',name.toLowerCase())
+
+            inputValue.required=true
+
+            form.appendChild(formRowDiv)
+            formRowDiv.appendChild(label)
+            formRowDiv.appendChild(inputValue)
+        }
     }
 
     form.appendChild(btnDiv)

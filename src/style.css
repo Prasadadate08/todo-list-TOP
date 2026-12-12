@@ -78,8 +78,9 @@ form{
 }
 
 .form-row input[type="text"],
-.form-row input[type="date"] {
-  min-width: 250px;               
+.form-row input[type="date"],
+.form-row select {
+  width: 200px;               
   /* height: 40px; */
   padding: 8px 12px;
   font-family: inherit;
