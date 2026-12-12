@@ -5,6 +5,8 @@ import * as taskFormModule from "./taskForm.js"
 import * as sidebarUIModule from "./sidebarUI.js"
 import * as allTaskUIModule from "./allTaskUI.js"
 import * as projectModule from "./projects.js"
+import * as constants from "./constants.js"
+
 
 console.log('Hello, This is start of Todo list')
 
@@ -58,9 +60,7 @@ document.addEventListener('click', (event) => {
     }
 
     if(event.target.matches('.default-project')){
-        console.log('Default project btn clicked')
-        const defaultArr = taskModule.accessTaskList().filter((task) => task.projectId === 'default')
-        console.log(defaultArr)
+        const defaultArr = taskModule.getTasksByProject(constants.DEFAULT_PROJECT_ID)
         allTaskUIModule.drawAllTasks(defaultArr)
         taskUIModule.addTask()
     }

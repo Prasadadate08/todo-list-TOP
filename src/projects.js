@@ -1,3 +1,5 @@
+import * as constants from "./constants.js"
+
 export class Project{
     constructor(name, id=crypto.randomUUID()){
         this.id = id;
@@ -11,6 +13,6 @@ export const getProjects = () => {return projectList}
 
 export const addProjects = (project) => {projectList.push(project)}
 
-export const defaultProject = new Project('Default','default')
+export const defaultProject = new Project('Default',constants.DEFAULT_PROJECT_ID)
 
 addProjects(defaultProject)

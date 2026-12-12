@@ -1,11 +1,12 @@
+import * as constants from "./constants.js"
+
 export default console.log("This is task js file")
 
 
 let taskList = []
 
 class Task {
-
-    constructor(title, desc, dueDate, priority, projectId='default') {
+    constructor(title, desc, dueDate, priority, projectId=constants.DEFAULT_PROJECT_ID) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.desc = desc;
@@ -28,5 +29,9 @@ const removeTask = (id) => {
     accessTaskList().splice(index,1)
 }
 
+const getTasksByProject = (id) => {
+    return accessTaskList().filter((task) => task.projectId === id)
+}
 
-export{Task, addTaskToList, accessTaskList, removeTask}
+
+export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject}
