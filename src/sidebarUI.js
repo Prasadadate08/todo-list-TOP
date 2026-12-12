@@ -3,7 +3,8 @@ export default console.log('Hi this is sidebar working!')
 const drawSidebar = () => {
     const sideElement = [
         {name:'ToDo'},
-        {name:'All Task'}
+        {name:'All Task'},
+        {name: 'Default Project'}
     ]
 
     const sidebar = document.querySelector('.sidebar')    

@@ -54,6 +54,14 @@ document.addEventListener('click', (event) => {
     
     if(event.target.classList.contains('all-task')){
         allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
+        // taskUIModule.addTask()
+    }
+
+    if(event.target.matches('.default-project')){
+        console.log('Default project btn clicked')
+        const defaultArr = taskModule.accessTaskList().filter((task) => task.projectId === 'default')
+        console.log(defaultArr)
+        allTaskUIModule.drawAllTasks(defaultArr)
         taskUIModule.addTask()
     }
 
