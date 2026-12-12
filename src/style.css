@@ -27,11 +27,16 @@ body {
 
 .container{
     padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: start;
+    /* justify-content: center; */
 }
 
 .container .add-icon{
     display: flex;
     justify-content: center;
+
 }
 
 button {

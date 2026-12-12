@@ -25,7 +25,7 @@ const addTask = () => {
     container.appendChild(addIcon)
     
     addTaskBtn.textContent='+ New Task'
-    addTaskBtn.classList.add('plus-icon')
+    addTaskBtn.classList.add('addTask-icon')
 
     addIcon.appendChild(addTaskBtn)
 

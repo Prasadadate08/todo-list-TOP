@@ -13,9 +13,9 @@ console.log('Hello, This is start of Todo list')
 
 
 taskUIModule.addTask()
+projectUIModule.addProject()
 sidebarUIModule.drawSidebar()
 projectUIModule.drawDefaultProject()
-projectUIModule.drawProjects()
 
 const projectOne = new projectModule.Project('Project One')
 
@@ -32,13 +32,14 @@ taskModule.addTaskToList(naruto)
 taskModule.addTaskToList(bleach)
 console.log(taskModule.accessTaskList())
 console.log(projectModule.getProjects())
+projectUIModule.drawProjects()
 
 
 const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
 
 document.addEventListener('click', (event) => {
-    if(event.target.classList.contains('plus-icon')) {taskFormModule.taskFormDOM()}
+    if(event.target.classList.contains('addTask-icon')) {taskFormModule.taskFormDOM()}
 
     if(event.target.classList.contains('form-close')) {
             const formContainer = document.querySelector('.task-form-container')
