@@ -1,9 +1,10 @@
 import * as constants from "./constants.js"
 
 export class Project{
-    constructor(name, id=crypto.randomUUID()){
+    constructor(name, id=crypto.randomUUID(), desc){
         this.id = id;
         this.name=name
+        this.desc=desc
     }
 }
 

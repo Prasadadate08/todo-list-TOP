@@ -2,7 +2,7 @@ export const drawProjectForm = () => {
      
     const formElement = [
         {name:"Title", type:"text"},
-        {name:"Description", type:"text"}
+        {name:"Desc", type:"text"}
     ]
     
     const container = document.querySelector('.container')

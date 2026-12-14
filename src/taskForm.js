@@ -19,7 +19,7 @@ const taskFormDOM = () => {
     container.textContent=''
 
     container.appendChild(formDiv)
-    formDiv.classList.add('task-form-container')
+    formDiv.classList.add('form-container')
 
     formDiv.appendChild(form)
     form.setAttribute('action'," ")

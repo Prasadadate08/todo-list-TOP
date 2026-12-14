@@ -1,6 +1,5 @@
 import * as projectModule from "./projects.js"
 
-
 export const addProject = () => {
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
@@ -28,6 +27,7 @@ export const drawDefaultProject = () => {
 }
 
 export const drawProjects = () => {
+
     const sidebar = document.querySelector('.sidebar')
     const headDiv = document.createElement('div')
     const projectHead = document.createElement('h2')
@@ -37,16 +37,17 @@ export const drawProjects = () => {
     sidebar.appendChild(headDiv)
     headDiv.appendChild(projectHead)
 
-    for(let {id, name} of projectModule.getProjects().slice(1)){
+    for(let {id, name} of projectModule.getProjects()){
+        if(id === 'default') {continue}
         const projectSection = document.createElement('div')
         const projectBtn = document.createElement('button')
 
         projectSection.classList.add(name.toLowerCase().replaceAll(' ','-'))
-        projectSection.setAttribute('data-pId',id)
+        projectSection.setAttribute('data-project-id',id)
 
         projectBtn.textContent=name
 
-        sidebar.appendChild(projectSection)
+        headDiv.appendChild(projectSection)
         projectSection.appendChild(projectBtn)
     }
 

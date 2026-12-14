@@ -1,6 +1,8 @@
 export default console.log('Hi this is sidebar working!')
+import * as projectUIModule from "./projectUI.js"
 
-const drawSidebar = () => {
+
+const drawSideTop = () => {
     const sideElement = [
         {name:'ToDo'},
         {name:'All Task'}
@@ -23,4 +25,16 @@ const drawSidebar = () => {
 
 }
 
-export{drawSidebar}
+
+const drawSidebar = () => {
+    const sidebar = document.querySelector('.sidebar')
+
+    sidebar.textContent=''
+    drawSideTop()
+    projectUIModule.drawDefaultProject()
+    projectUIModule.drawProjects()
+    
+}
+
+
+export{drawSideTop, drawSidebar}
