@@ -42,10 +42,11 @@ export const drawProjects = () => {
         const projectSection = document.createElement('div')
         const projectBtn = document.createElement('button')
 
-        projectSection.classList.add(name.toLowerCase().replaceAll(' ','-'))
+        projectSection.classList.add('project-item')
         projectSection.setAttribute('data-project-id',id)
 
         projectBtn.textContent=name
+        projectBtn.setAttribute('data-project-id',id)
 
         headDiv.appendChild(projectSection)
         projectSection.appendChild(projectBtn)

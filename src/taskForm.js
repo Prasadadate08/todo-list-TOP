@@ -1,4 +1,4 @@
-const taskFormDOM = () => {
+const taskFormDOM = (id) => {
 
     const formElement = [
         {name:"Title", type:"text"},
@@ -73,6 +73,7 @@ const taskFormDOM = () => {
     btnDiv.classList.add('form-btn')
 
     btnAdd.classList.add('add-task')
+    btnAdd.setAttribute('data-project-task-id',id)
     btnAdd.textContent="Add Task"
 
     btnClose.classList.add('form-close')
