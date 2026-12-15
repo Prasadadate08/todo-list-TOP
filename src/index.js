@@ -12,7 +12,7 @@ import * as projectForm from "./projectForm.js"
 console.log('Hello, This is start of Todo list')
 
 
-taskUIModule.addTask()
+taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
 projectUIModule.addProject()
 // console.log(projectModule.getProjects()[0].id)
 // // sidebarUIModule.drawSidebar()
@@ -48,11 +48,20 @@ const container = document.querySelector('.container')
 
 document.addEventListener('click', (event) => {
 
-    // const addTaskBtn = document.querySelector('.addTask-icon')
+    if(event.target.matches('.addTask-icon')){
+        console.log('add new task icon', event.target)
+        const projectBtnId = event.target.dataset.projectTaskId
+        console.log('this is project btnid',projectBtnId)
 
-    // addTaskBtn.addEventListener('click', (event) => {
-    //     taskFormModule.taskFormDOM(constants.DEFAULT_PROJECT_ID)
-    // })
+        // taskFormModule.taskFormDOM(projectBtnId)
+
+        if(projectBtnId){
+            taskFormModule.taskFormDOM(projectBtnId)
+        }
+        else{
+            taskFormModule.taskFormDOM(constants.DEFAULT_PROJECT_ID)
+        }
+    }
 
     if(event.target.classList.contains('addProject-icon')) {projectForm.drawProjectForm()}
 
@@ -80,45 +89,32 @@ document.addEventListener('click', (event) => {
     if(event.target.matches('.default-projects')){
         const defaultArr = taskModule.getTasksByProject(constants.DEFAULT_PROJECT_ID)
         allTaskUIModule.drawAllTasks(defaultArr)
-        taskUIModule.addTask()
+        taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
 
         console.log(event.target, event.target.dataset.projectId)
-
-        const addTaskBtn = document.querySelector('.addTask-icon')
-
-        addTaskBtn.addEventListener('click', (event) => {
-            taskFormModule.taskFormDOM(constants.DEFAULT_PROJECT_ID)
-        })
     }
 
     if((event.target.matches('.todo') && event.target.closest('div').matches('.side-section'))){
         container.textContent=''
-        taskUIModule.addTask()
+        taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
         projectUIModule.addProject()
 
         console.log(event.target)
-
-        const addTaskBtn = document.querySelector('.addTask-icon')
-
-        addTaskBtn.addEventListener('click', (event) => {
-            taskFormModule.taskFormDOM(constants.DEFAULT_PROJECT_ID)
-        })
     }
 
-    if(event.target.closest('div').matches('.project-item')){
+    if(event.target.closest('.project-item')){
         console.log(event.target, event.target.dataset.projectId)
+
         const projectBtnId = event.target.dataset.projectId
+
         console.log('project clicked!', projectBtnId)
+
         const projectArr = taskModule.getTasksByProject(event.target.dataset.projectId)
+
         allTaskUIModule.drawAllTasks(projectArr)
-        taskUIModule.addTask()
+        taskUIModule.addTask(projectBtnId)
 
 
-        const addTaskBtn = document.querySelector('.addTask-icon')
-
-        addTaskBtn.addEventListener('click', (event) => {
-            taskFormModule.taskFormDOM(projectBtnId)
-        })
     }
 
 })
@@ -142,13 +138,14 @@ container.addEventListener('submit', (event) => {
     const formContainer = document.querySelector('.form-container')
     formContainer.remove()
     
-    console.log(`This is newTask: ${newTask}`)
+    console.log(`This is newTask: ${{newTask}}`)
     taskModule.addTaskToList(newTask)
     console.log(taskModule.accessTaskList())
 
-    // allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
+    const projectArr = taskModule.getTasksByProject(projectTaskBtnID.dataset.projectTaskId)
+    allTaskUIModule.drawAllTasks(projectArr)
 
-    taskUIModule.addTask()
+    taskUIModule.addTask(projectTaskBtnID.dataset.projectTaskId)
 })
 
 
@@ -173,7 +170,7 @@ container.addEventListener('submit', (event) => {
 
     sidebarUIModule.drawSidebar()
     
-    taskUIModule.addTask()
+    // taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
     projectUIModule.addProject()
 })
 

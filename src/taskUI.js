@@ -16,7 +16,7 @@ const images = importAllAsObject(import.meta.webpackContext('../asset', {recursi
 console.log(images)
 
 
-const addTask = () => {
+const addTask = (id) => {
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
     const addTaskBtn = document.createElement('button')
@@ -26,6 +26,7 @@ const addTask = () => {
     
     addTaskBtn.textContent='+ New Task'
     addTaskBtn.classList.add('addTask-icon')
+    addTaskBtn.setAttribute('data-project-task-id', id)
 
     addIcon.appendChild(addTaskBtn)
 
