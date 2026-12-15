@@ -77,6 +77,7 @@ const taskFormDOM = (id) => {
     btnAdd.textContent="Add Task"
 
     btnClose.classList.add('form-close')
+    btnClose.setAttribute('data-project-task-id',id)
     btnClose.textContent="Close"
     btnClose.setAttribute('type','button')
 

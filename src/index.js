@@ -43,7 +43,9 @@ sidebarUIModule.drawSidebar()
 const sidebar = document.querySelector('.sidebar')
 const container = document.querySelector('.container')
 
-
+console.log(taskModule.accessTaskList())
+console.log(taskModule.removeTask('1'))
+console.log(taskModule.accessTaskList())
 
 
 document.addEventListener('click', (event) => {
@@ -67,19 +69,28 @@ document.addEventListener('click', (event) => {
 
 
     if(event.target.classList.contains('form-close')) {
-            const formContainer = document.querySelector('.form-container')
-            formContainer.remove()
-            taskUIModule.addTask()
+        const formContainer = document.querySelector('.form-container')
+        const projectBtnId = event.target.dataset.projectTaskId
+
+        const projectArr = taskModule.getTasksByProject(projectBtnId)
+
+        allTaskUIModule.drawAllTasks(projectArr)
+
+        formContainer.remove()
+        taskUIModule.addTask(projectBtnId)
     }
 
     if(event.target.matches('.delete-task')){
         const id = event.target.dataset.taskId
+        const projectBtnId = event.target.dataset.projectTaskId
         taskModule.removeTask(id)
-
         console.log(taskModule.accessTaskList())
+        const projectArr = taskModule.getTasksByProject(projectBtnId)
 
-        allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
-        taskUIModule.addTask()
+        console.log(projectArr.length)
+        allTaskUIModule.drawAllTasks(projectArr)
+
+        taskUIModule.addTask(projectBtnId)
     }
     
     if(event.target.classList.contains('all-task')){

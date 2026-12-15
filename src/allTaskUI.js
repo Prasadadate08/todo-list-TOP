@@ -32,6 +32,7 @@ const drawAllTasks = (valueArr) => {
                 btnRemoveTask.textContent='Delete'
                 btnRemoveTask.classList.add('delete-task')
                 btnRemoveTask.setAttribute("data-task-id",item.id)
+                btnRemoveTask.setAttribute('data-project-task-id',item.projectId)
 
                 taskDiv.appendChild(taskTitle)
                 taskDiv.appendChild(taskDesc)
