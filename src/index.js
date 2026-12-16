@@ -91,6 +91,12 @@ document.addEventListener('click', (event) => {
         render()
     }
 
+    const taskItem = event.target.closest('.task-item-details')
+
+    if (taskItem && !event.target.closest('.delete-task')) {
+        taskItem.classList.toggle('expanded')
+    }
+
 })
 
 

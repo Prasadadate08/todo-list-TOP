@@ -93,11 +93,22 @@ form{
   box-sizing: border-box;
 }
 
-.task-item {
+.task-item-details {
     margin: 10px 0;
     padding: 10px;
     border: 2px solid gold;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    /* flex-direction: column; */
     gap: 20px;
+}
+
+.task-details { display: none; }
+
+.task-item-details.expanded .task-note { display: none; }
+
+.task-item-details.expanded .task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }

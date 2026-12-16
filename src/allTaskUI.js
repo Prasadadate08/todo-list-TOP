@@ -2,6 +2,7 @@ export default console.log('This is alltaskui page')
 
 const drawAllTasks = (valueArr) => {
     const container = document.querySelector('.container')
+    const taskListDiv = document.createElement('div')
 
     if(valueArr.length === 0) {
         container.textContent=''
@@ -11,33 +12,46 @@ const drawAllTasks = (valueArr) => {
         }
         else{
             container.textContent =''
-            
+            container.appendChild(taskListDiv)
+            taskListDiv.classList.add('all-task-itemlist')
             for(let item of valueArr){
-                const taskDiv = document.createElement('div')
+                const taskItem = document.createElement('div')
+                const taskNote = document.createElement('div')
+                const taskDetails =document.createElement('div')
+                const taskHead = document.createElement('h1')
+                const taskHead2 = document.createElement('h4')
                 const taskTitle = document.createElement('span')
                 const taskDesc = document.createElement('p')
                 const taskDue = document.createElement('span')
                 const taskPriority = document.createElement('span')
                 const btnRemoveTask = document.createElement('button')
 
+                taskListDiv.appendChild(taskItem)
+                taskItem.appendChild(taskNote)
+                taskItem.appendChild(taskDetails)
+                
+                taskNote.classList.add('task-note')
+                taskDetails.classList.add('task-details')
+
+                taskHead.textContent=item.title
+                taskHead2.textContent=item.dueDate
+
+                taskNote.append(taskHead,taskHead2)
+
                 taskTitle.textContent=item.title
                 taskDesc.textContent=item.desc
                 taskDue.textContent=item.dueDate
                 taskPriority.textContent=item.priority
 
-                container.appendChild(taskDiv)
-                taskDiv.classList.add('task-item')
-                taskDiv.setAttribute("data-task-id",item.id)
+
+                taskItem.classList.add('task-item-details')
+                taskItem.setAttribute("data-task-id",item.id)
 
                 btnRemoveTask.textContent='Delete'
                 btnRemoveTask.classList.add('delete-task')
                 btnRemoveTask.setAttribute("data-task-id",item.id)
 
-                taskDiv.appendChild(taskTitle)
-                taskDiv.appendChild(taskDesc)
-                taskDiv.appendChild(taskDue)
-                taskDiv.appendChild(taskPriority)
-                taskDiv.appendChild(btnRemoveTask)
+                taskDetails.append(taskTitle,taskDesc,taskDue,taskPriority, btnRemoveTask)
         }
     }
 
