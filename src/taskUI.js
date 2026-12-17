@@ -26,7 +26,7 @@ const addTask = (id) => {
     
     addTaskBtn.textContent='+ New Task'
     addTaskBtn.classList.add('addTask-icon')
-    addTaskBtn.setAttribute('data-project-task-id', id)
+    addTaskBtn.setAttribute('data-project-id', id)
 
     addIcon.appendChild(addTaskBtn)
 

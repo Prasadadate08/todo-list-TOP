@@ -33,5 +33,8 @@ const getTasksByProject = (id) => {
     return accessTaskList().filter((task) => task.projectId === id)
 }
 
+const getTaskByID = (id) => {
+    return accessTaskList().find((task) => task.id === id)
+}
 
-export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject}
+export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID}

@@ -26,6 +26,7 @@ const drawTasks = (valueArr) => {
                 const taskDue = document.createElement('time')
                 const taskPriority = document.createElement('span')
                 const btnRemoveTask = document.createElement('button')
+                const btnEditTask = document.createElement('button')
 
                 taskListDiv.appendChild(taskItem)
                 taskItem.appendChild(taskNote)
@@ -53,7 +54,11 @@ const drawTasks = (valueArr) => {
                 btnRemoveTask.classList.add('delete-task')
                 btnRemoveTask.setAttribute("data-task-id",item.id)
 
-                taskDetails.append(taskTitle,taskDesc,taskDue,taskPriority, btnRemoveTask)
+                btnEditTask.textContent='Edit'
+                btnEditTask.classList.add('edit-task')
+                btnEditTask.setAttribute('data-task-id',item.id)
+
+                taskDetails.append(taskTitle,taskDesc,taskDue,taskPriority,btnEditTask, btnRemoveTask)
         }
     }
 

@@ -1,8 +1,8 @@
-const taskFormDOM = (id) => {
+const taskFormDOM = (id, taskToEdit) => {
 
     const formElement = [
         {name:"Title", type:"text"},
-        {name:"Description", type:"text"},
+        {name:"Desc", type:"text"},
         {name:"DueDate", type:"date"},
         {name:"Priority", type:"Text"}
     ]
@@ -47,7 +47,7 @@ const taskFormDOM = (id) => {
             
             for(let option of priorityValues){
                 const options = document.createElement('option')
-                options.setAttribute('value', option.toLowerCase())
+                options.setAttribute('value', option)
                 options.textContent=option
                 selection.appendChild(options)
             }
@@ -73,7 +73,7 @@ const taskFormDOM = (id) => {
     btnDiv.classList.add('form-btn')
 
     btnAdd.classList.add('add-task')
-    btnAdd.setAttribute('data-project-task-id',id)
+    btnAdd.setAttribute('data-project-id',id)
     btnAdd.textContent="Add Task"
 
     btnClose.classList.add('form-close')
@@ -82,6 +82,22 @@ const taskFormDOM = (id) => {
 
     btnDiv.appendChild(btnAdd)
     btnDiv.appendChild(btnClose)
+
+
+    if(taskToEdit){
+        console.log(typeof taskToEdit)
+        form.querySelector('#title').value=taskToEdit.title
+        form.querySelector('#desc').value=taskToEdit.desc
+        form.querySelector('#duedate').value=taskToEdit.dueDate
+        form.querySelector('#priority').value=taskToEdit.priority
+
+        btnAdd.textContent='Save'
+        btnAdd.classList.add('save')
+        btnAdd.setAttribute('data-task-id',taskToEdit.id)
+        
+    }
+
+
 }
 
 
