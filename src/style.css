@@ -2,6 +2,10 @@
 
 :root{
     --color: antiquewhite;
+    --p1: #dc2626;   /* red */
+    --p2: #f59e0b;   /* amber */
+    --p3: #3b82f6;   /* blue */
+    --p4: #9ca3af;   /* gray */
 }
 
 * {
@@ -112,3 +116,11 @@ form{
     flex-direction: column;
     gap: 10px;
 }
+
+.task-item-details.priority-p1 { border-left: 6px solid var(--p1); }
+
+.task-item-details.priority-p2 { border-left: 6px solid var(--p2); }
+
+.task-item-details.priority-p3 { border-left: 6px solid var(--p3); }
+
+.task-item-details.priority-p4 { border-left: 6px solid var(--p4); }

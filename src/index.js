@@ -14,8 +14,8 @@ console.log('Hello, This is start of Todo list')
 const projectOne = new projectModule.Project('Project One')
 projectModule.addProjects(projectOne)
 
-const naruto = new taskModule.Task("Naruto","watch it please",'20-07-2026','High pri',projectOne.id)
-const bleach = new taskModule.Task('Bleach',"Ended in 2026",'Not sure','low')
+const naruto = new taskModule.Task("Naruto","watch it please",'20-07-2026','P1',projectOne.id)
+const bleach = new taskModule.Task('Bleach',"Ended in 2026",'17-12-2026','P4')
 
 taskModule.addTaskToList(naruto)
 taskModule.addTaskToList(bleach)
@@ -38,11 +38,11 @@ const render = () => {
 
     if(currentView === 'all'){
         console.log(taskModule.accessTaskList())
-        allTaskUIModule.drawAllTasks(taskModule.accessTaskList())
+        allTaskUIModule.drawTasks(taskModule.accessTaskList())
         return
     }
 
-    allTaskUIModule.drawAllTasks(taskModule.getTasksByProject(currentView))
+    allTaskUIModule.drawTasks(taskModule.getTasksByProject(currentView))
     taskUIModule.addTask(currentView)
 }
 

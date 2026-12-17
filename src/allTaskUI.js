@@ -1,6 +1,6 @@
 export default console.log('This is alltaskui page')
 
-const drawAllTasks = (valueArr) => {
+const drawTasks = (valueArr) => {
     const container = document.querySelector('.container')
     const taskListDiv = document.createElement('div')
 
@@ -14,15 +14,16 @@ const drawAllTasks = (valueArr) => {
             container.textContent =''
             container.appendChild(taskListDiv)
             taskListDiv.classList.add('all-task-itemlist')
+
             for(let item of valueArr){
                 const taskItem = document.createElement('div')
                 const taskNote = document.createElement('div')
                 const taskDetails =document.createElement('div')
-                const taskHead = document.createElement('h1')
-                const taskHead2 = document.createElement('h4')
+                const taskHead = document.createElement('h3')
+                const taskHead2 = document.createElement('time')
                 const taskTitle = document.createElement('span')
                 const taskDesc = document.createElement('p')
-                const taskDue = document.createElement('span')
+                const taskDue = document.createElement('time')
                 const taskPriority = document.createElement('span')
                 const btnRemoveTask = document.createElement('button')
 
@@ -45,6 +46,7 @@ const drawAllTasks = (valueArr) => {
 
 
                 taskItem.classList.add('task-item-details')
+                taskItem.classList.add('priority-' + item.priority.toLowerCase())
                 taskItem.setAttribute("data-task-id",item.id)
 
                 btnRemoveTask.textContent='Delete'
@@ -58,4 +60,4 @@ const drawAllTasks = (valueArr) => {
 }
 
 
-export {drawAllTasks}
+export {drawTasks}
