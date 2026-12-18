@@ -1,9 +1,13 @@
 import * as constants from "./constants.js"
+import * as storage from "./storage.js"
 
-export default console.log("This is task js file")
+storage.loadData(constants.TASKS_KEY)
 
+const taskList = storage.loadData(constants.TASKS_KEY)
 
-const taskList = []
+const saveTask = () => {
+    storage.saveData(constants.TASKS_KEY,taskList)
+}
 
 class Task {
     constructor(title, desc, dueDate, priority, projectId=constants.DEFAULT_PROJECT_ID) {
@@ -19,6 +23,7 @@ class Task {
 
 const addTaskToList = (task) => {
         taskList.push(task)
+        saveTask()
     }
 
 const accessTaskList = () => {return taskList}
@@ -27,6 +32,7 @@ const removeTask = (id) => {
     const index = accessTaskList().findIndex( (task) => task.id === id);
     if(index === -1) {return}
     accessTaskList().splice(index,1)
+    saveTask()
 }
 
 const getTasksByProject = (id) => {
@@ -41,6 +47,7 @@ const editTask = (id, change) => {
     const task = getTaskByID(id)
     if(!task) {return}
     Object.assign(task, change)
+    saveTask()
 }
 
 export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID, editTask}

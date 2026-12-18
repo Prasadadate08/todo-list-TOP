@@ -11,14 +11,14 @@ import * as projectForm from "./projectForm.js"
 
 console.log('Hello, This is start of Todo list')
 
-const projectOne = new projectModule.Project('Project One')
-projectModule.addProjects(projectOne)
+// const projectOne = new projectModule.Project('Project One')
+// projectModule.addProjects(projectOne)
 
-const naruto = new taskModule.Task("Naruto","watch it please",'2026-12-19','P1',projectOne.id)
-const bleach = new taskModule.Task('Bleach',"Ended in 2026",'2026-12-17','P4')
+// const naruto = new taskModule.Task("Naruto","watch it please",'2026-12-19','P1',projectOne.id)
+// const bleach = new taskModule.Task('Bleach',"Ended in 2026",'2026-12-17','P4')
 
-taskModule.addTaskToList(naruto)
-taskModule.addTaskToList(bleach)
+// taskModule.addTaskToList(naruto)
+// taskModule.addTaskToList(bleach)
 
 sidebarUIModule.drawSidebar()
 
