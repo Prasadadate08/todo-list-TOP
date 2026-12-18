@@ -3,7 +3,7 @@ import * as constants from "./constants.js"
 export default console.log("This is task js file")
 
 
-let taskList = []
+const taskList = []
 
 class Task {
     constructor(title, desc, dueDate, priority, projectId=constants.DEFAULT_PROJECT_ID) {
@@ -37,4 +37,10 @@ const getTaskByID = (id) => {
     return accessTaskList().find((task) => task.id === id)
 }
 
-export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID}
+const editTask = (id, change) => {
+    const task = getTaskByID(id)
+    if(!task) {return}
+    Object.assign(task, change)
+}
+
+export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID, editTask}

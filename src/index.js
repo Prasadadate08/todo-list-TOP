@@ -109,12 +109,11 @@ container.addEventListener('submit', (event) => {
     if(!event.target.matches('.task-form')) {return}
     event.preventDefault()
 
-    const editTask = event.target.querySelector('.save')
+    const editSelector = event.target.querySelector('.save')
 
-    if(editTask){
-        const task = taskModule.getTaskByID(editTask.dataset.taskId)
+    if(editSelector){
         const data = Object.fromEntries(new FormData(event.target));
-        Object.assign(task,{title:data.title, desc:data.desc, dueDate:data.duedate, priority:data.priority, projectId:task.projectId})
+        taskModule.editTask(editSelector.dataset.taskId, {title:data.title, desc:data.desc, dueDate:data.duedate, priority:data.priority})
         render()
         return
     }
