@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/Prasadadate08/todo-list-TOP#readme",
   "devDependencies": {
+    "date-fns": "^4.4.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1",
     "webpack-dev-server": "^6.1.0",

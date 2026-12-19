@@ -1,4 +1,4 @@
-export default console.log('This is alltaskui page')
+import { format, parseISO } from 'date-fns'
 
 const drawTasks = (valueArr) => {
     const container = document.querySelector('.container')
@@ -28,6 +28,8 @@ const drawTasks = (valueArr) => {
                 const btnRemoveTask = document.createElement('button')
                 const btnEditTask = document.createElement('button')
 
+                const formattedDate = format(parseISO(item.dueDate), 'do MMM, yyyy')
+                
                 taskListDiv.appendChild(taskItem)
                 taskItem.appendChild(taskNote)
                 taskItem.appendChild(taskDetails)
@@ -36,13 +38,13 @@ const drawTasks = (valueArr) => {
                 taskDetails.classList.add('task-details')
 
                 taskHead.textContent=item.title
-                taskHead2.textContent=item.dueDate
+                taskHead2.textContent=formattedDate
 
                 taskNote.append(taskHead,taskHead2)
 
                 taskTitle.textContent=item.title
                 taskDesc.textContent=item.desc
-                taskDue.textContent=item.dueDate
+                taskDue.textContent=formattedDate
                 taskPriority.textContent=item.priority
 
 
