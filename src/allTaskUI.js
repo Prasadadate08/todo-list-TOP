@@ -7,7 +7,7 @@ const drawTasks = (valueArr) => {
     if(valueArr.length === 0) {
         container.textContent=''
         const emptyHead = document.createElement('p')
-        emptyHead.textContent="There is no task added! Are you working!"
+        emptyHead.textContent="Nothing here yet. Add your first task and get things moving!"
         container.appendChild(emptyHead)
         }
         else{

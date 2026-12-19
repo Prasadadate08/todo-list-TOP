@@ -21,13 +21,31 @@ const makeTodoApp = (() => {
 
     const render = () => {
 
-        if(currentView === 'home'){
-            container.textContent=''
+        // if(currentView === 'home'){
+        //     container.textContent=''
+        //     taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
+        //     projectUIModule.addProject()
+        //     return
+        // }
+
+        if (currentView === 'home') {
+            container.textContent = ''
+
+            const greeting = document.createElement('div')
+            const title = document.createElement('h2')
+            const sub = document.createElement('p')
+
+            greeting.classList.add('home-greeting')
+            title.textContent = "What's on your list today?"
+            sub.textContent = 'Add a task, or start a project to keep things tidy.'
+
+            greeting.append(title, sub)
+            container.appendChild(greeting)
+
             taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
             projectUIModule.addProject()
             return
         }
-
 
         if(currentView === 'all'){
             console.log(taskModule.accessTaskList())
