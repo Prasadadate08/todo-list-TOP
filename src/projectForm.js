@@ -1,8 +1,8 @@
 export const drawProjectForm = () => {
      
     const formElement = [
-        {name:"Title", type:"text"},
-        {name:"Desc", type:"text"}
+        {name:"Title",labelText:"Title", type:"text"},
+        {name:"Desc",labelText:"Description", type:"text"}
     ]
     
     const container = document.querySelector('.container')
@@ -21,20 +21,20 @@ export const drawProjectForm = () => {
     form.setAttribute('action'," ")
     form.classList.add('project-form')
 
-    for (let {name, type} of formElement) {
+    for (let {name,labelText,type} of formElement) {
         const formRowDiv = document.createElement('div')
         const label = document.createElement('label')
         const inputValue = document.createElement('input')
 
         formRowDiv.classList.add('form-row')
         label.setAttribute('for',name.toLowerCase())
-        label.textContent =name
+        label.textContent =labelText
 
         inputValue.setAttribute('type',type)
         inputValue.setAttribute('name',name.toLowerCase())
         inputValue.setAttribute('id',name.toLowerCase())
 
-        // inputValue.required=true
+        inputValue.required=true
 
         form.appendChild(formRowDiv)
         formRowDiv.appendChild(label)

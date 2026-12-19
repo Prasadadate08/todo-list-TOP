@@ -113,9 +113,16 @@ form{
 
 .task-item-details.expanded .task-details {
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
+    align-items: center;
     gap: 10px;
 }
+
+/* .task-item-details .task-note{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+} */
 
 .task-item-details.priority-p1 { border-left: 6px solid var(--p1); }
 
@@ -124,3 +131,12 @@ form{
 .task-item-details.priority-p3 { border-left: 6px solid var(--p3); }
 
 .task-item-details.priority-p4 { border-left: 6px solid var(--p4); }
+
+
+.task-item-details.mark-completed h3,
+.task-item-details.mark-completed time,
+.task-item-details.mark-completed .task-details > span,
+.task-item-details.mark-completed .task-details > p {
+    text-decoration: line-through;
+    opacity: 0.6;
+}

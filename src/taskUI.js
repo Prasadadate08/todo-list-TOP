@@ -1,21 +1,5 @@
 import * as taskModule from "./task.js"
 
-function importAllAsObject(r){
-    const imgs ={}
-
-    r.keys().forEach(path => {
-        const cleanName = path.replace('./', '').replace(/\.[^/.]+$/, '').replaceAll('-','').replaceAll(' ','');
-        imgs[cleanName] = r(path)
-        
-    });
-    return imgs
-
-}
-
-const images = importAllAsObject(import.meta.webpackContext('../asset', {recursive: false, regExp: /\.(png|jpe?g|svg)$/,}));
-console.log(images)
-
-
 const addTask = (id) => {
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')
@@ -31,6 +15,5 @@ const addTask = (id) => {
     addIcon.appendChild(addTaskBtn)
 
 }
-
 
 export{addTask}

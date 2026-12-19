@@ -1,11 +1,11 @@
 const taskFormDOM = (id, taskToEdit) => {
 
     const formElement = [
-        {name:"Title", type:"text"},
-        {name:"Desc", type:"text"},
-        {name:"DueDate", type:"date"},
-        {name:"Priority", type:"Text"}
-    ]
+    {name:"Title", labelText:"Title", type:"text"},
+    {name:"Desc", labelText:"Description", type:"text"},
+    {name:"DueDate", labelText:"Due date", type:"date"},
+    {name:"Priority", labelText:"Priority", type:"text"}
+]
 
     const priorityValues = ['P1','P2','P3','P4']
 
@@ -25,7 +25,7 @@ const taskFormDOM = (id, taskToEdit) => {
     form.setAttribute('action'," ")
     form.classList.add('task-form')
 
-    for (let {name, type} of formElement) {
+    for (let {name,labelText, type} of formElement) {
         const formRowDiv = document.createElement('div')
         const label = document.createElement('label')
         const inputValue = document.createElement('input')
@@ -36,7 +36,7 @@ const taskFormDOM = (id, taskToEdit) => {
             formRowDiv.classList.add('form-row')
 
             label.setAttribute('for',name.toLowerCase())
-            label.textContent='Select a priority'
+            label.textContent=labelText
 
             selection.setAttribute('name',name.toLowerCase())
             selection.setAttribute('id',name.toLowerCase())
@@ -55,7 +55,7 @@ const taskFormDOM = (id, taskToEdit) => {
         else{
             formRowDiv.classList.add('form-row')
             label.setAttribute('for',name.toLowerCase())
-            label.textContent =name
+            label.textContent =labelText
 
             inputValue.setAttribute('type',type)
             inputValue.setAttribute('name',name.toLowerCase())
@@ -97,8 +97,6 @@ const taskFormDOM = (id, taskToEdit) => {
         
     }
 
-
 }
-
 
 export{taskFormDOM}

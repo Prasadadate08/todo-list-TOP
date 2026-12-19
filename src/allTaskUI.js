@@ -1,4 +1,4 @@
-import { format, parseISO } from 'date-fns'
+import { format, parseISO, isValid } from 'date-fns'
 
 const drawTasks = (valueArr) => {
     const container = document.querySelector('.container')
@@ -27,8 +27,10 @@ const drawTasks = (valueArr) => {
                 const taskPriority = document.createElement('span')
                 const btnRemoveTask = document.createElement('button')
                 const btnEditTask = document.createElement('button')
+                const markComplete = document.createElement('input')
 
-                const formattedDate = format(parseISO(item.dueDate), 'do MMM, yyyy')
+                const parsed = parseISO(item.dueDate)
+                const formattedDate = isValid(parsed) ? format(parsed, 'do MMM, yyyy') : 'No date'
                 
                 taskListDiv.appendChild(taskItem)
                 taskItem.appendChild(taskNote)
@@ -40,7 +42,16 @@ const drawTasks = (valueArr) => {
                 taskHead.textContent=item.title
                 taskHead2.textContent=formattedDate
 
-                taskNote.append(taskHead,taskHead2)
+                markComplete.setAttribute('type','checkbox')
+                markComplete.setAttribute('data-task-id',item.id)
+
+                markComplete.checked = item.completed   
+                markComplete.classList.add('complete-checkbox')
+                markComplete.setAttribute('aria-label', 'Mark as completed')
+
+                if (item.completed) { taskItem.classList.add('mark-completed') }
+
+                taskNote.append(markComplete,taskHead,taskHead2)
 
                 taskTitle.textContent=item.title
                 taskDesc.textContent=item.desc

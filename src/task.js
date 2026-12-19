@@ -1,8 +1,6 @@
 import * as constants from "./constants.js"
 import * as storage from "./storage.js"
 
-storage.loadData(constants.TASKS_KEY)
-
 const taskList = storage.loadData(constants.TASKS_KEY)
 
 const saveTask = () => {
@@ -10,13 +8,14 @@ const saveTask = () => {
 }
 
 class Task {
-    constructor(title, desc, dueDate, priority, projectId=constants.DEFAULT_PROJECT_ID) {
+    constructor(title, desc, dueDate, priority, projectId=constants.DEFAULT_PROJECT_ID, completed=false) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.desc = desc;
         this.dueDate = dueDate;
         this.priority=priority;
         this.projectId=projectId
+        this.completed=completed
     }
 
 }
@@ -50,4 +49,12 @@ const editTask = (id, change) => {
     saveTask()
 }
 
-export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID, editTask}
+const toggleCompleted = (id) => {
+    const task = getTaskByID(id)
+    if(!task) {return}
+    task.completed=!task.completed
+    saveTask()
+
+}
+
+export{Task, addTaskToList, accessTaskList, removeTask, getTasksByProject, getTaskByID, editTask, toggleCompleted}
