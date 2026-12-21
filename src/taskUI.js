@@ -1,5 +1,3 @@
-import * as taskModule from "./task.js"
-
 const addTask = (id) => {
     const container = document.querySelector('.container')
     const addIcon = document.createElement('div')

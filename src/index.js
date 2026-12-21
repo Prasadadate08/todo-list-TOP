@@ -9,9 +9,6 @@ import * as constants from "./constants.js"
 import * as projectUIModule from "./projectUI.js"
 import * as projectForm from "./projectForm.js"
 
-
-console.log(taskModule.accessTaskList())
-
 const makeTodoApp = (() => {
 
     sidebarUIModule.drawSidebar()
@@ -20,13 +17,6 @@ const makeTodoApp = (() => {
     let currentView ='home'
 
     const render = () => {
-
-        // if(currentView === 'home'){
-        //     container.textContent=''
-        //     taskUIModule.addTask(constants.DEFAULT_PROJECT_ID)
-        //     projectUIModule.addProject()
-        //     return
-        // }
 
         if (currentView === 'home') {
             container.textContent = ''
@@ -48,7 +38,6 @@ const makeTodoApp = (() => {
         }
 
         if(currentView === 'all'){
-            console.log(taskModule.accessTaskList())
             allTaskUIModule.drawTasks(taskModule.accessTaskList())
             return
         }
@@ -62,8 +51,6 @@ const makeTodoApp = (() => {
     document.addEventListener('click', (event) => {
 
         if(event.target.matches('.addTask-icon')){
-            console.log('add new task icon', event.target)
-
             taskFormModule.taskFormDOM(event.target.dataset.projectId)
         }
 
@@ -96,7 +83,6 @@ const makeTodoApp = (() => {
         }
 
         if(event.target.closest('.project-item')){
-            console.log(event.target, event.target.dataset.projectId)
             currentView=event.target.dataset.projectId
             render()
         }
@@ -115,7 +101,6 @@ const makeTodoApp = (() => {
         }
 
         if(event.target.matches('.edit-task')){
-            console.log(taskModule.getTaskByID(event.target.dataset.taskId))
             const task = taskModule.getTaskByID(event.target.dataset.taskId)
             taskFormModule.taskFormDOM(task.projectId,task)
         }

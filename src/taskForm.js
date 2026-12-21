@@ -85,7 +85,6 @@ const taskFormDOM = (id, taskToEdit) => {
 
 
     if(taskToEdit){
-        console.log(typeof taskToEdit)
         form.querySelector('#title').value=taskToEdit.title
         form.querySelector('#desc').value=taskToEdit.desc
         form.querySelector('#duedate').value=taskToEdit.dueDate
